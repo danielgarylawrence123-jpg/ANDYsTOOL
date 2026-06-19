@@ -1,0 +1,31 @@
+export const carCatalog = {
+  Acura: ["ILX", "Integra", "MDX", "RDX", "TLX"],
+  Audi: ["A3", "A4", "A6", "Q3", "Q5", "Q7"],
+  BMW: ["2 Series", "3 Series", "5 Series", "X3", "X5", "X7"],
+  Buick: ["Encore", "Enclave", "Envista"],
+  Cadillac: ["CT4", "CT5", "Escalade", "XT4", "XT5"],
+  Chevrolet: ["Camaro", "Colorado", "Equinox", "Malibu", "Silverado", "Tahoe", "Traverse"],
+  Chrysler: ["300", "Pacifica", "Voyager"],
+  Dodge: ["Challenger", "Charger", "Durango", "Hornet"],
+  Ford: ["Bronco", "Escape", "Expedition", "Explorer", "F-150", "Focus", "Mustang", "Ranger"],
+  GMC: ["Acadia", "Canyon", "Sierra", "Terrain", "Yukon"],
+  Honda: ["Accord", "Civic", "CR-V", "Fit", "HR-V", "Odyssey", "Passport", "Pilot"],
+  Hyundai: ["Elantra", "Kona", "Palisade", "Santa Fe", "Sonata", "Tucson"],
+  Infiniti: ["Q50", "QX50", "QX60", "QX80"],
+  Jeep: ["Cherokee", "Compass", "Gladiator", "Grand Cherokee", "Wrangler"],
+  Kia: ["Forte", "K5", "Seltos", "Sorento", "Soul", "Sportage", "Telluride"],
+  Lexus: ["ES", "GX", "IS", "NX", "RX", "UX"],
+  Lincoln: ["Aviator", "Corsair", "Nautilus", "Navigator"],
+  Mazda: ["CX-30", "CX-5", "CX-50", "Mazda3", "Mazda6"],
+  MercedesBenz: ["C-Class", "E-Class", "GLA", "GLC", "GLE"],
+  Mitsubishi: ["Eclipse Cross", "Mirage", "Outlander"],
+  Nissan: ["Altima", "Armada", "Frontier", "Kicks", "Maxima", "Murano", "Pathfinder", "Rogue", "Sentra"],
+  Ram: ["1500", "2500", "3500", "ProMaster"],
+  Subaru: ["Ascent", "Crosstrek", "Forester", "Impreza", "Legacy", "Outback"],
+  Tesla: ["Model 3", "Model S", "Model X", "Model Y"],
+  Toyota: ["4Runner", "Camry", "Corolla", "Highlander", "Prius", "RAV4", "Tacoma", "Tundra"],
+  Volkswagen: ["Atlas", "Golf", "Jetta", "Taos", "Tiguan"],
+  Volvo: ["S60", "XC40", "XC60", "XC90"]
+};
+
+export const allMakes = Object.keys(carCatalog);

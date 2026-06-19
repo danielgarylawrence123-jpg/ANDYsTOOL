@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Provo Body Shop Estimator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero-card">
+        <div class="hero-copy">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-mark-icon">PB</span>
+            <div class="brand-mark-copy">
+              <strong>Andy the fixer</strong>
+              <span data-i18n="shopTagline">Collision Estimates</span>
+            </div>
+          </div>
+          <p class="eyebrow" data-i18n="shopTitle">Provo Body Shop</p>
+          <h1 data-i18n="appTitle">Andy the fixer Estimation Tool</h1>
+          <p class="hero-subtitle" data-i18n="appSubtitle">
+            Fast mobile-friendly estimates and invoices with bilingual preview and sharing.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="savedMenuButton" class="ghost-button menu-button" type="button">
+            <span class="menu-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span data-i18n="menuLabel">Menu</span>
+          </button>
+
+          <div class="toggle-stack">
+            <label class="toggle-label" for="languageSelect" data-i18n="languageLabel">Language</label>
+            <select id="languageSelect" class="toolbar-select">
+              <option value="en">English</option>
+              <option value="ht">Kreyol Ayisyen</option>
+            </select>
+          </div>
+
+          <button id="themeToggle" class="theme-toggle" type="button" data-theme-label="light">
+            <span class="theme-toggle-text" data-i18n="darkMode">Dark Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside id="savedDrawer" class="saved-drawer" aria-hidden="true">
+          <div class="drawer-header">
+            <div>
+              <h2 data-i18n="menuLabel">Menu</h2>
+              <p data-i18n="savedHelp">Search and reopen previous estimates.</p>
+            </div>
+            <button id="closeDrawerButton" class="icon-button" type="button" aria-label="Close">
+              x
+            </button>
+          </div>
+
+          <div class="drawer-actions">
+            <button id="drawerSaveEstimateButton" class="ghost-button compact-button" type="button" data-i18n="saveEstimateButton">
+              Save Estimate
+            </button>
+            <button id="drawerSaveCustomerButton" class="ghost-button compact-button" type="button" data-i18n="saveCustomerButton">
+              Save Customer
+            </button>
+          </div>
+
+          <label class="field-label" for="savedSearch" data-i18n="searchByName">Search by customer name</label>
+          <input
+            id="savedSearch"
+            class="text-input"
+            type="search"
+            placeholder="Search saved customers"
+          />
+
+          <section class="drawer-group">
+            <h3 data-i18n="savedCustomers">Saved Customers</h3>
+            <div id="customerList" class="saved-list"></div>
+          </section>
+
+          <section class="drawer-group">
+            <h3 data-i18n="savedEstimates">Saved Estimates</h3>
+            <div id="estimateList" class="saved-list"></div>
+          </section>
+        </aside>
+
+        <section class="editor-panel">
+          <nav class="tab-row" aria-label="Estimator tabs">
+            <button class="tab-button is-active" data-tab-target="customerTab" type="button" data-i18n="customerTab">
+              Customer
+            </button>
+            <button class="tab-button" data-tab-target="vehicleTab" type="button" data-i18n="vehicleTab">
+              Vehicle
+            </button>
+            <button class="tab-button" data-tab-target="estimateTab" type="button" data-i18n="estimateTab">
+              Estimate
+            </button>
+            <button class="tab-button" data-tab-target="previewTab" type="button" data-i18n="previewTab">
+              Preview
+            </button>
+          </nav>
+
+          <form id="estimateForm" class="form-card">
+            <section id="customerTab" class="tab-panel is-active">
+              <div class="grid two-up">
+                <label class="field">
+                  <span class="field-label" data-i18n="documentType">Document Type</span>
+                  <select id="documentType" name="documentType" class="toolbar-select">
+                    <option value="estimate">Estimate</option>
+                    <option value="invoice">Invoice</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="firstName">First Name</span>
+                  <input id="firstName" name="firstName" class="text-input" type="text" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="lastName">Last Name</span>
+                  <input id="lastName" name="lastName" class="text-input" type="text" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="phoneNumber">Phone Number</span>
+                  <input id="phoneNumber" name="phoneNumber" class="text-input" type="tel" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="emailAddress">Email Address</span>
+                  <input id="emailAddress" name="emailAddress" class="text-input" type="email" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="invoiceNumber">Estimate #</span>
+                  <input id="invoiceNumber" name="invoiceNumber" class="text-input" type="text" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="date">Date</span>
+                  <input id="estimateDate" name="estimateDate" class="text-input" type="date" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label" data-i18n="address">Address / Notes</span>
+                <textarea id="customerNotes" name="customerNotes" class="text-area" rows="4"></textarea>
+              </label>
+            </section>
+
+            <section id="vehicleTab" class="tab-panel">
+              <div class="grid two-up">
+                <label class="field">
+                  <span class="field-label" data-i18n="vehicleMake">Vehicle Make</span>
+                  <input id="vehicleMake" name="vehicleMake" class="text-input" type="text" list="makeOptions" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="vehicleModel">Vehicle Model</span>
+                  <input id="vehicleModel" name="vehicleModel" class="text-input" type="text" list="modelOptions" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="vehicleYear">Year</span>
+                  <input id="vehicleYear" name="vehicleYear" class="text-input" type="number" min="1950" max="2100" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="vehicleColor">Color</span>
+                  <input id="vehicleColor" name="vehicleColor" class="text-input" type="text" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="vinNumber">VIN Number</span>
+                  <input id="vinNumber" name="vinNumber" class="text-input" type="text" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="licensePlate">License Plate</span>
+                  <input id="licensePlate" name="licensePlate" class="text-input" type="text" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label" data-i18n="vehicleDetails">Vehicle Details</span>
+                <textarea id="vehicleDetails" name="vehicleDetails" class="text-area" rows="4"></textarea>
+              </label>
+            </section>
+
+            <section id="estimateTab" class="tab-panel">
+              <div class="section-header">
+                <div>
+                  <h2 data-i18n="partsSection">Parts / Fixed Items</h2>
+                  <p data-i18n="partsHelp">List replaced or repaired parts with prices.</p>
+                </div>
+                <button id="addPartButton" class="accent-button" type="button" data-i18n="addPart">
+                  Add Part
+                </button>
+              </div>
+
+              <div id="partsList" class="item-list"></div>
+
+              <div class="section-header labor-header">
+                <div>
+                  <h2 data-i18n="laborSection">Labor</h2>
+                  <p data-i18n="laborHelp">List labor descriptions and pricing.</p>
+                </div>
+                <button id="addLaborButton" class="accent-button" type="button" data-i18n="addLabor">
+                  Add Labor
+                </button>
+              </div>
+
+              <div id="laborList" class="item-list"></div>
+
+              <label class="field">
+                <span class="field-label" data-i18n="internalNotes">Estimate Notes</span>
+                <textarea id="estimateNotes" name="estimateNotes" class="text-area" rows="4"></textarea>
+              </label>
+            </section>
+
+            <section id="previewTab" class="tab-panel">
+              <div class="preview-actions">
+                <button id="saveEstimateButton" class="accent-button compact-button" type="button" data-i18n="saveEstimateButton">
+                  Save Estimate
+                </button>
+                <button id="saveCustomerButton" class="ghost-button compact-button" type="button" data-i18n="saveCustomerButton">
+                  Save Customer
+                </button>
+                <button id="newEstimateButton" class="ghost-button compact-button" type="button" data-i18n="newEstimateButton">
+                  New Estimate
+                </button>
+                <button id="downloadJpgButton" class="ghost-button compact-button" type="button" data-i18n="downloadJpgButton">
+                  Download JPG
+                </button>
+                <button id="printPdfButton" class="ghost-button compact-button" type="button" data-i18n="printPdfButton">
+                  Print / Save PDF
+                </button>
+              </div>
+
+              <div class="share-actions">
+                <button id="shareEmailButton" class="share-button compact-button" type="button" data-i18n="shareEmailButton">
+                  Email
+                </button>
+                <button id="shareTextButton" class="share-button compact-button" type="button" data-i18n="shareTextButton">
+                  Text
+                </button>
+                <button id="shareWhatsAppButton" class="share-button compact-button" type="button" data-i18n="shareWhatsAppButton">
+                  WhatsApp
+                </button>
+              </div>
+
+              <article id="previewCard" class="preview-card"></article>
+            </section>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <datalist id="makeOptions"></datalist>
+    <datalist id="modelOptions"></datalist>
+
+    <template id="lineItemTemplate">
+      <article class="line-item-card">
+        <div class="line-item-grid">
+          <label class="field line-item-wide">
+            <span class="field-label item-description-label">Description</span>
+            <input class="text-input item-description-input" type="text" />
+          </label>
+
+          <label class="field">
+            <span class="field-label item-price-label">Price</span>
+            <input class="text-input item-price-input" type="number" min="0" step="0.01" />
+          </label>
+        </div>
+
+        <button class="remove-item-button" type="button">Remove</button>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
